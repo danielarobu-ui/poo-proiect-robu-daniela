@@ -1,16 +1,22 @@
-# Sistem de Gestiune Casă de Bilete – Cinematograf (POO)
+# Proiect POO - Gestionare Cinematograf
 
-Aplicație consolă dezvoltată în C++ folosind principiile Programării Orientate pe Obiecte pentru administrarea emiterii și vânzării biletelor.
+## Descrierea temei
+Aplicație în C++ pentru gestionarea biletelor unui cinematograf. Programul permite afișarea, adăugarea, căutarea parțială după numele filmului, modificarea prețului, ștergerea biletelor, calculul statisticilor și salvarea unui raport în fișierul `raport.out`.
 
-## Structura claselor și relațiile dintre ele
+## Clase și relații
+- **`Bilet`** (clasa de bază): conține datele comune (`id`, `film`, `sala`, `loc`, `pretBaza`), membrul static `nrTotalBilete`, constructori (implicit, cu parametri, de copiere), destructor virtual, getteri/setteri cu validări și metoda supraîncărcată `aplicaDiscount`.
+- **`BiletStandard`** (moștenește public `Bilet`): adaugă atributul `areReducereStudent` și redefinește `calculeazaPretFinal()` și `afiseaza()`.
+- **`BiletVIP`** (moștenește public `Bilet`): adaugă atributele `includePopcorn` și `taxaVIP` și redefinește `calculeazaPretFinal()` și `afiseaza()`.
+- **`Cinema`** (clasa de gestionare): conține un `vector<Bilet*>` și metodele pentru citirea din `date.in`, meniu, căutare, statistici și scriere în `raport.out`.
 
-* **`Bilet` (Clasa de bază):** Definește atributele comune (`id`, `eveniment`, `pretBaza`, `rand`, `loc`) și membrul static `totalBileteCreate`. Implementează încapsularea prin setteri cu validare, constructori (implicit, cu parametri folosind `this->`, de copiere), destructor virtual cu mesaj, metode virtuale și metoda supraîncărcată `aplicaReducere`.
-* **`BiletStandard` (Derivată din `Bilet` – moștenire publică):** Adaugă atributul `este3D` și redefinește (`override`) metoda `calculeazaPretFinal()` (+5 RON pentru proiecții 3D) și `afisare()`.
-* **`BiletVIP` (Derivată din `Bilet` – moștenire publică):** Adaugă atributele `meniuInclus` și `zonaLounge`, redefinind calculul prețului (+50% tarif VIP + 20 RON dacă include meniu) și afișarea.
-* **`CasaBilete` (Clasa de gestiune – compunere/agregare):** Conține un `std::vector<Bilet*>` și gestionează operațiile CRUD, citirea din `date.in`, exportul în `raport.out` și calculul statisticilor.
+## Compilare și rulare
+Programul se poate rula direct din Code::Blocks sau din terminal:
+g++ main.cpp -o cinema
+./cinema
 
-## Instrucțiuni de compilare și rulare
-
-Compilare folosind `g++`:
-```bash
-g++ -std=c++17 -Wall main.cpp -o casa_bilete.exe
+## Exemplu de rulare
+Au fost incarcate 6 bilete din 'date.in'.
+Alege optiunea: 3
+Introdu numele (sau o parte din numele) filmului: inter
+[ID: 101] Interstellar | Sala 1, Loc A4 | Pret baza: 30 lei | Tip: Standard | Student: DA (-20%) | Pret FINAL: 24 lei
+[ID: 103] Interstellar | Sala 1, Loc V1 | Pret baza: 40 lei | Tip: VIP | Popcorn: DA (+10 lei) | Taxa VIP: +15 lei | Pret FINAL: 65 lei
