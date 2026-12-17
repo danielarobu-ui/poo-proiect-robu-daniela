@@ -5,7 +5,7 @@
 
 using namespace std;
 
-// Transforma un text in litere mici folosind un for simplu
+
 string laLitereMici(string s) {
     for (int i = 0; i < (int)s.length(); i++) {
         if (s[i] >= 'A' && s[i] <= 'Z') {
@@ -15,9 +15,6 @@ string laLitereMici(string s) {
     return s;
 }
 
-// ============================================================
-// 1. CLASA DE BAZA: Bilet
-// ============================================================
 class Bilet {
 protected:
     int id, sala;
@@ -26,7 +23,6 @@ protected:
     static int nrTotalBilete; // comun pentru toate obiectele clasei
 
 public:
-    // Constructor implicit (fara parametri)
     Bilet() {
         this->id = 0;
         this->film = "Necunoscut";
@@ -36,7 +32,7 @@ public:
         nrTotalBilete++;
     }
 
-    // Constructor cu parametri
+    
     Bilet(int id, string film, int sala, string loc, float pretBaza) {
         this->id = id;
         this->film = film;
@@ -48,7 +44,7 @@ public:
         nrTotalBilete++;
     }
 
-    // Constructor de copiere
+   
     Bilet(const Bilet &b) {
         this->id = b.id;
         this->film = b.film + " (copie)";
@@ -58,7 +54,7 @@ public:
         nrTotalBilete++;
     }
 
-    // Destructor virtual
+   
     virtual ~Bilet() {
         cout << "Bilet sters din memorie: ID " << id << " (" << film << ")\n";
     }
@@ -67,14 +63,14 @@ public:
         return nrTotalBilete;
     }
 
-    // Getteri (doar returneaza valorile)
+    
     int getId() { return this->id; }
     int getSala() { return this->sala; }
     string getFilm() { return this->film; }
     string getLoc() { return this->loc; }
     float getPretBaza() { return this->pretBaza; }
 
-    // Setteri (modifica valorile doar daca sunt valide)
+    
     void setFilm(string film) {
         if (film != "") this->film = film;
         else cout << "Eroare: Numele filmului nu poate fi gol!\n";
@@ -95,7 +91,7 @@ public:
         else cout << "Eroare: Pretul trebuie sa fie pozitiv!\n";
     }
 
-    // Supraincarcare (acelasi nume, parametri diferiti)
+   
     void aplicaDiscount(float procent) {
         if (procent > 0 && procent < 100) {
             this->pretBaza = this->pretBaza - this->pretBaza * (procent / 100);
@@ -113,7 +109,7 @@ public:
         }
     }
 
-    // Metode virtuale (vor fi redefinite in clasele derivate)
+    
     virtual float calculeazaPretFinal() {
         return this->pretBaza;
     }
@@ -137,9 +133,7 @@ public:
 
 int Bilet::nrTotalBilete = 0;
 
-// ============================================================
-// 2. CLASA DERIVATA: BiletStandard
-// ============================================================
+
 class BiletStandard : public Bilet {
 private:
     bool areReducereStudent;
@@ -163,7 +157,7 @@ public:
 
     float calculeazaPretFinal() override {
         if (areReducereStudent)
-            return this->pretBaza * 0.8; // reducere 20%
+            return this->pretBaza * 0.8; 
         return this->pretBaza;
     }
 
@@ -187,9 +181,7 @@ public:
     }
 };
 
-// ============================================================
-// 3. CLASA DERIVATA: BiletVIP
-// ============================================================
+
 class BiletVIP : public Bilet {
 private:
     bool includePopcorn;
@@ -249,9 +241,7 @@ public:
     }
 };
 
-// ============================================================
-// 4. CLASA CARE GESTIONEAZA COLECTIA: Cinema
-// ============================================================
+
 class Cinema {
 private:
     string numeCinema;
@@ -404,9 +394,7 @@ public:
     }
 };
 
-// ============================================================
-// FUNCTIA MAIN
-// ============================================================
+
 int main() {
     Cinema cinema("Cinema City Suceava");
     cinema.incarcaDinFisier("date.in");
